@@ -38,6 +38,8 @@ function color(pct: number): string {
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'usage-limits', description: 'Show plan usage limits in a side pane' })
+    // Earlier versions opened the pane on their own: close any left open.
+    void $.ui.close({ id: PANE }).catch(() => {})
     const u = await $.session.usage()
     await update($, limits, () => u.rateLimits.map(r => ({ ...r })))
     await update($, now, () => Date.now())
@@ -64,7 +66,8 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
-    const { Box, Text } = $.ui.resolve(e)
+    const { Box, Text, Button } = $.ui.resolve(e)
+    const closeButton = <Button key="close" label="Close" onPress={() => $.ui.close({ id: PANE })} />
     const list: Limit[] = await read($, limits)
     const at = (await read($, now)) || Date.now()
 
@@ -72,6 +75,7 @@ export const register: Register = on => {
       return (
         <Box flexDirection="column">
           <Text dimColor>No limit readings yet. They appear after the next reply.</Text>
+          {closeButton}
         </Box>
       )
     }
@@ -93,6 +97,7 @@ export const register: Register = on => {
             </Box>
           )
         })}
+        {closeButton}
       </Box>
     )
   })

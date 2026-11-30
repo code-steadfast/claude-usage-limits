@@ -1,0 +1,5 @@
+{
+  "name": "claude-usage-limits",
+  "owner": { "name": "code-steadfast" },
+  "plugins": [{ "name": "usage-limits", "source": "./" }]
+}

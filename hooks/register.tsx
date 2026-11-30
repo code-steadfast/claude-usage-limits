@@ -67,7 +67,6 @@ export const register: Register = on => {
     const { Box, Text } = $.ui.resolve(e)
     const list: Limit[] = await read($, limits)
     const at = (await read($, now)) || Date.now()
-    const cols = Math.max(10, Math.min(40, (e.viewport?.columns ?? 30) - 4))
 
     if (list.length === 0) {
       return (
@@ -81,16 +80,14 @@ export const register: Register = on => {
       <Box flexDirection="column" gap={1}>
         {list.map(l => {
           const pct = Math.max(0, Math.min(100, l.percentUsed))
-          const filled = Math.round((pct / 100) * cols)
           return (
             <Box flexDirection="column">
               <Box flexDirection="row" justifyContent="space-between">
                 <Text bold>{label(l.kind)}</Text>
                 <Text color={color(l.percentUsed)}>{`${l.percentUsed}%`}</Text>
               </Box>
-              <Box flexDirection="row">
-                <Text color={color(l.percentUsed)}>{'█'.repeat(filled)}</Text>
-                <Text dimColor>{'░'.repeat(cols - filled)}</Text>
+              <Box flexDirection="row" width="100%" height={1} backgroundColor="subtle">
+                {pct > 0 && <Box width={`${pct}%`} height={1} backgroundColor={color(l.percentUsed)} />}
               </Box>
               <Text dimColor>{resetsIn(l.resetsAt, at)}</Text>
             </Box>

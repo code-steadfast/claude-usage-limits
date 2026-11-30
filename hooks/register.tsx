@@ -46,8 +46,6 @@ export const register: Register = on => {
       if (fresh.rateLimits.length > 0) await update($, limits, () => fresh.rateLimits.map(r => ({ ...r })))
       await update($, now, () => Date.now())
     })
-    void $.ui.open({ id: PANE, title: TITLE })
-
     return next(e)
   })
 

@@ -3,7 +3,7 @@
 A Claude Code mod that shows your plan usage limits while you work:
 
 - **A thin line above the message box** with the 5-hour and weekly limits, coloured green, amber (70%+) or red (90%+), and when each one resets.
-- **A "Usage limits" side pane** with larger bars and reset times. Reopen it with `/usage-limits`.
+- **A "Usage limits" side pane** with larger bars and reset times. Open it with `/usage-limits` (it does not open on its own).
 
 The figures update after every reply and refresh every minute. It works in the terminal and in the Claude desktop app's Code tab. On an API key, Bedrock or Vertex there are no plan limits, so nothing is shown.
 
